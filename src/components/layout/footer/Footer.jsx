@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Logo } from '../../ui/Logo'
-import { ThemeToggle } from '../../ui/ThemeToggle'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { ThemeToggle } from '../../../features/theme/ThemeToggle'
+import { LanguageSwitcher } from '@/features/localization/LanguageSwitcher'
 
 const TOP_LINK_GROUPS = [
   {

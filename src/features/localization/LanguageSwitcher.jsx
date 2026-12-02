@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { defaultLanguage, languages } from '@/config/languages'
+import { defaultLanguage, languages } from '@/features/localization/languages'
 import { cn } from '@/lib/cn'
 
 export function LanguageSwitcher() {
@@ -47,11 +47,11 @@ export function LanguageSwitcher() {
         onClick={() => setOpen((o) => !o)}
         className={cn(
           'flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium',
-          'border-border bg-white/60 text-gray-800 backdrop-blur-md transition-all',
-          'hover:bg-gray-50 dark:bg-foreground/5 dark:text-neutral-200 dark:hover:bg-neutral-800',
+          'border-border  text-gray-800 backdrop-blur-md transition-all',
+          ' dark:text-neutral-200',
         )}
       >
-        <span>{current.label}</span>
+        {/* <span>{current.label}</span> */}
         <span>{current.name}</span>
         <ChevronDown
           className={cn(

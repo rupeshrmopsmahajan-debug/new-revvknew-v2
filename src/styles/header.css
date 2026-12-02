@@ -1,12 +1,14 @@
 @layer components {
   /* ---------- Header: mega-menu panel system ---------- */
+  /* radius: item = lg, card/media/strip = xl  |  shadow: soft → card → pop */
+
   .panel-eyebrow {
     @apply mb-4 text-xs font-medium tracking-wider text-muted-foreground uppercase;
   }
 
   /* Hoverable row. Always pair with `group` in markup */
   .panel-item {
-    @apply -mx-2 flex items-start gap-3 rounded-item p-2 transition-colors duration-200 hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
+    @apply -mx-2 flex items-start gap-3 rounded-lg p-2 transition-colors duration-200 hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
   }
 
   .panel-title {
@@ -18,12 +20,22 @@
   }
 
   .panel-icon {
-    @apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none;
+    @apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none;
   }
 
-  /* Bordered card. Pair with `group` */
+  /* Full-width strip (e.g. "Guide" row). Pair with `group` */
+  .panel-strip {
+    @apply flex flex-col gap-3 rounded-xl border border-border bg-surface px-5 py-4 shadow-soft transition-[background-color,border-color] duration-200 ease-out hover:border-border-strong hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
+  }
+
+  /* Footer row under link columns */
+  .panel-footer {
+    @apply flex flex-wrap gap-3 border-t border-border pt-6;
+  }
+
+  /* ---------- Bordered card. Pair with `group` ---------- */
   .panel-card {
-    @apply block overflow-hidden rounded-card border border-border bg-surface transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transform-none motion-reduce:transition-none;
+    @apply block overflow-hidden rounded-xl border border-border bg-surface shadow-soft transition-[box-shadow,border-color,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-card focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   .panel-card-title {
@@ -34,22 +46,32 @@
     @apply mt-1 text-sm leading-snug text-muted-foreground;
   }
 
+  /* Image wrapper + image inside a card. Set height / radius in markup */
+  .panel-thumb {
+    @apply overflow-hidden bg-background;
+  }
+
+  .panel-card-img {
+    @apply size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
   /* "Read more" CTA. Pair with `group` on the parent */
   .panel-cta {
-    @apply flex w-fit items-center gap-2 text-xs font-medium text-foreground;
+    @apply flex w-fit items-center gap-2 text-xs font-medium text-foreground [&>svg]:transition-transform [&>svg]:duration-200 group-hover:[&>svg]:translate-x-0.5 motion-reduce:[&>svg]:transform-none;
   }
 
   .panel-cta-icon {
     @apply flex size-5 items-center justify-center rounded-full border border-border bg-background transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none;
   }
 
-  /* Image card with text on top. Pair with `group` */
+  /* ---------- Image card with text on top. Pair with `group` ---------- */
+  /* gradient is the fallback when the image is missing */
   .panel-media {
-    @apply relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-card p-5 transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
+    @apply relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-xl bg-linear-to-br from-primary to-neutral-900 p-5 shadow-card transition-[box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-pop focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   .panel-media-img {
-    @apply absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none;
+    @apply absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   .panel-media-overlay {
@@ -58,5 +80,17 @@
 
   .panel-media-title {
     @apply text-lg leading-snug font-semibold text-white;
+  }
+
+  .panel-media-desc {
+    @apply mt-1 text-sm text-white/80;
+  }
+
+  .panel-media-cta {
+    @apply mt-4 flex w-fit items-center gap-2 text-sm font-medium text-white;
+  }
+
+  .panel-media-cta-icon {
+    @apply flex size-5 items-center justify-center rounded-full bg-white/90 text-neutral-900 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none;
   }
 }

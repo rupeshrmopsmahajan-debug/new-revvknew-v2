@@ -65,7 +65,7 @@ export default function ExpertisePanel() {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-3 border-t border-border pt-6">
+        <div className="panel-footer">
           <a href="#" className="btn btn-outline">
             Browse all features
           </a>
@@ -87,7 +87,7 @@ export default function ExpertisePanel() {
         <p className="panel-media-title">
           Billdr Secures $3.2M to Power the AI Future of Construction
         </p>
-        <span className="btn btn-primary mt-4 w-full rounded-full">Try it out</span>
+        <span className="btn btn-primary mt-4 w-full">Try it out</span>
       </a>
     </div>
   )

@@ -5,12 +5,7 @@ const explore = [
   { label: 'Blog', desc: 'News and insights from our team', href: '#' },
   { label: 'Videos', desc: 'Watch Tabs in action', href: '#' },
   { label: 'Guides', desc: 'Explore our comprehensive guides', href: '#' },
-  {
-    label: 'Docs',
-    desc: 'Learn how to get started with Tabs',
-    href: '#',
-    external: true,
-  },
+  { label: 'Docs', desc: 'Learn how to get started with Tabs', href: '#', external: true },
 ]
 
 const updates = [
@@ -39,7 +34,7 @@ function ExploreLink({ label, desc, href, external }) {
         <span className="panel-title flex items-center gap-1.5">
           {label}
           {external && (
-            <ArrowUpRight className="size-3 text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+            <ArrowUpRight className="size-3 text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-foreground motion-reduce:transform-none" />
           )}
         </span>
         <span className="panel-desc">{desc}</span>
@@ -50,18 +45,15 @@ function ExploreLink({ label, desc, href, external }) {
 
 function UpdateCard({ title, desc, href, image }) {
   return (
-    <a
-      href={href}
-      className="panel-media group min-h-40 bg-linear-to-br from-primary to-secondary"
-    >
+    <a href={href} className="panel-media group min-h-40">
       <img src={image} alt="" className="panel-media-img" />
       <span aria-hidden="true" className="panel-media-overlay" />
 
-      <p className="panel-media-title text-base">{title}</p>
-      <p className="mt-1 text-sm text-white/80">{desc}</p>
-      <span className="mt-4 flex w-fit items-center gap-2 text-sm font-medium text-white">
+      <p className="panel-media-title">{title}</p>
+      <p className="panel-media-desc">{desc}</p>
+      <span className="panel-media-cta">
         Read more
-        <span className="flex size-5 items-center justify-center rounded-full bg-white/90 text-slate-900 transition-transform duration-200 ease-out group-hover:translate-x-1">
+        <span className="panel-media-cta-icon">
           <ChevronRight className="size-3" />
         </span>
       </span>
@@ -74,11 +66,11 @@ export default function ImpactPanel() {
     <div className="grid gap-8 @3xl:grid-cols-2 @5xl:grid-cols-[280px_1fr_380px] @5xl:gap-12">
       {/* Featured resource */}
       <a href="#" className="panel-card group p-6">
-        <div className="flex h-44 items-center justify-center overflow-hidden rounded-xl bg-background">
+        <div className="panel-thumb flex h-44 items-center justify-center rounded-lg">
           <img
             src="/header/images-removebg-preview.png"
             alt=""
-            className="size-full object-cover transition-transform duration-700 ease-out"
+            className="panel-card-img"
           />
         </div>
 

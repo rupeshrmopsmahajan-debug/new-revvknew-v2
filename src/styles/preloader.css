@@ -1,0 +1,43 @@
+@layer components {
+  .preloader-exit {
+    animation: preloader-exit 0.8s cubic-bezier(0.76, 0, 0.24, 1) 3.25s forwards;
+    will-change: transform;
+  }
+
+  .preloader-curve {
+    transform-origin: top;
+    animation: preloader-curve 0.7s cubic-bezier(0.76, 0, 0.24, 1) 3.35s forwards;
+    will-change: transform;
+  }
+
+  .preloader-char {
+    animation: preloader-char 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.35s + var(--i) * 0.11s) both;
+    will-change: transform, opacity;
+  }
+
+  @keyframes preloader-exit {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes preloader-curve {
+    to {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes preloader-char {
+    from {
+      transform: translateY(55vh);
+      opacity: 0;
+      filter: blur(10px);
+    }
+    to {
+      transform: none;
+      opacity: 0.92;
+      filter: blur(0.35px);
+    }
+  }
+}

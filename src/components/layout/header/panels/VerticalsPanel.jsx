@@ -8,30 +8,15 @@ import {
 } from 'lucide-react'
 
 const products = [
-  {
-    label: 'Billing',
-    desc: 'Send invoices automatically from contracts',
-    icon: CreditCard,
-    href: '#',
-  },
-  {
-    label: 'Collections',
-    desc: 'Slash DSO with faster collections',
-    icon: CalendarCheck,
-    href: '#',
-  },
+  { label: 'Billing', desc: 'Send invoices automatically from contracts', icon: CreditCard, href: '#' },
+  { label: 'Collections', desc: 'Slash DSO with faster collections', icon: CalendarCheck, href: '#' },
   {
     label: 'Revenue Recognition',
     desc: 'Stay compliant across complex and changing revenue models',
     icon: BarChart3,
     href: '#',
   },
-  {
-    label: 'Reporting',
-    desc: 'Turn clarity into smarter decisions',
-    icon: FileText,
-    href: '#',
-  },
+  { label: 'Reporting', desc: 'Turn clarity into smarter decisions', icon: FileText, href: '#' },
   {
     label: 'Payments',
     desc: 'Embedded payments built into your revenue platform',
@@ -99,15 +84,11 @@ function PromoCard({ title, desc, image, href }) {
   return (
     <a href={href} className="panel-card group">
       <div className="px-4 py-3.5">
-        <p className="text-sm leading-tight font-medium text-foreground">{title}</p>
-        <p className="mt-1 text-xs leading-snug text-muted">{desc}</p>
+        <p className="panel-card-title">{title}</p>
+        <p className="panel-card-desc">{desc}</p>
       </div>
-      <div className="h-36 overflow-hidden bg-background">
-        <img
-          src={image}
-          alt=""
-          className="size-full object-cover transition-transform duration-700 ease-out"
-        />
+      <div className="panel-thumb h-36">
+        <img src={image} alt="" className="panel-card-img" />
       </div>
     </a>
   )
@@ -145,7 +126,7 @@ export default function VerticalsPanel() {
         {/* Guide strip */}
         <a
           href="#"
-          className="group mt-8 flex flex-col gap-3 rounded-xl border border-border bg-surface px-5 py-4 transition-colors duration-200 ease-out hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-4"
+          className="panel-strip group mt-8 @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-4"
         >
           <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span className="panel-eyebrow mb-0">Guide</span>
