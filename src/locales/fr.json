@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "title": "Faites croître vos revenus",
+    "lead": "Faites croître",
+    "highlight": "vos revenus",
+    "subtitle": "Outils de streaming, d'immersion et de production conçus pour les marques qui veulent se démarquer.",
+    "btnLabel": "Démarrer un projet"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page introuvable",
+    "body": "La page que vous recherchez a peut-être été supprimée, renommée ou est temporairement indisponible.",
+    "btnLabel": "Retour à l'accueil"
+  }
+}
