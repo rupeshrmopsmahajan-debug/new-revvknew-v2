@@ -1,224 +1,125 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/mona-sans';
+@import '@fontsource-variable/figtree';
+/* @import './header.css'; imports must stay at the top */
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme='light'], [data-theme='light'] *)) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
-  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-card: var(--card);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --color-ring: var(--ring);
-
-  --color-muted-foreground: color-mix(in oklab, var(--foreground) 60%, transparent);
-  --color-subtle-foreground: color-mix(in oklab, var(--foreground) 40%, transparent);
-
-  --radius-control: 9999px;
-  --radius-item: 0.75rem;
-  --radius-card: 1.25rem;
-  --radius-panel: 2rem;
-
-  --shadow-soft:
-    0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent),
-    0 8px 24px -12px color-mix(in oklab, var(--foreground) 14%, transparent);
-  --shadow-lift:
-    0 2px 4px color-mix(in oklab, var(--foreground) 5%, transparent),
-    0 20px 40px -16px color-mix(in oklab, var(--foreground) 22%, transparent);
-  --shadow-glow: 0 10px 30px -10px color-mix(in oklab, var(--primary) 55%, transparent);
+  --color-primary: var(--primary);
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    --background: oklch(0.994 0 0);
-    --foreground: oklch(0 0 0);
-    --surface: #f8f7f4;
-    --card: oklch(1 0 0);
+    --background: #fff;
+    --foreground: #000;
+    --muted-foreground: color-mix(in oklab, #000 60%, transparent);
+    --border: color-mix(in oklab, #000 15%, transparent);
     --primary: oklch(0.5608 0.1952 2.7932);
-    --primary-foreground: oklch(0.99 0 0);
-    --secondary: oklch(0.229 0.0036 228.9614);
-    --accent: oklch(0.9194 0.0402 352.1774);
-    --muted: oklch(0.9702 0 0);
-    --border: oklch(0.93 0.0094 286.2156);
-    --ring: oklch(0.5608 0.1952 2.7932);
   }
 
-  .dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --background: #0d0d0d;
+      --foreground: #f2f2f2;
+      --muted-foreground: color-mix(in oklab, #f2f2f2 65%, transparent);
+      --border: color-mix(in oklab, #f2f2f2 15%, transparent);
+    }
+  }
+
+  :root[data-theme='dark'] {
     color-scheme: dark;
-    --background: oklch(0.1221 0 0);
-    --foreground: oklch(0.9551 0 0);
-    --surface: #262626;
-    --card: oklch(0.17 0 0);
-    --primary: oklch(0.5608 0.1952 2.7932);
-    --primary-foreground: oklch(0.99 0 0);
-    --secondary: oklch(0.229 0.0036 228.9614);
-    --accent: oklch(0.2795 0.0368 260.031);
-    --muted: oklch(0.294 0.013 272.9312);
-    --border: oklch(0.3289 0.0092 268.3843);
-    --ring: oklch(0.65 0.19 3);
+    --background: #0d0d0d;
+    --foreground: #f2f2f2;
+    --muted-foreground: color-mix(in oklab, #f2f2f2 65%, transparent);
+    --border: color-mix(in oklab, #f2f2f2 15%, transparent);
   }
 
   *,
   ::before,
   ::after {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    ::before,
-    ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
     overflow-x: clip;
-    text-rendering: optimizeLegibility;
   }
 
   ::selection {
     background: color-mix(in oklab, var(--primary) 25%, transparent);
   }
 
-  button:not(:disabled),
-  [role='button']:not([aria-disabled='true']) {
-    cursor: pointer;
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
   }
 
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
+  :root {
+    --sidebar-width: 3.5rem;
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --sidebar-width: 13rem;
+    }
+  }
+
   .content-container {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
   .section-padding {
-    @apply py-14 sm:py-20 lg:py-24;
+    @apply py-12 sm:py-16 lg:py-24;
   }
 
-  /* ---------- Typography ---------- */
   .heading-xl {
-    @apply text-[clamp(28px,4vw,60px)] leading-[1.02] font-medium text-balance;
+    @apply text-[clamp(1.75rem,4vw,3.75rem)] leading-[1.05] font-medium text-balance;
   }
 
   .heading-md {
-    @apply text-[clamp(22px,2vw,40px)] leading-[1.02] font-medium text-balance;
+    @apply text-[clamp(1.375rem,2vw,2.5rem)] leading-[1.05] font-medium text-balance;
   }
 
   .text-lead {
     @apply text-base leading-relaxed text-muted-foreground md:text-lg;
   }
 
-  /* ---------- Buttons (pill style, radius from --radius-control) ---------- */
   .btn {
-    @apply inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-control px-6 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0;
+    @apply inline-flex w-fit items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-opacity duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 sm:px-6 [&_svg]:shrink-0;
   }
 
   .btn-primary {
     @apply bg-primary text-white hover:opacity-90;
-  }
-
-  /* ---------- Footer ---------- */
-  .footer-link {
-    @apply inline-block rounded-sm text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
-  }
-
-  /* Animated underline */
-  .footer-link-text {
-    @apply bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-bottom-left bg-no-repeat pb-0.5 transition-[background-size] duration-300 ease-out motion-reduce:transition-none;
-  }
-
-  .footer-link:hover .footer-link-text,
-  .footer-link:focus-visible .footer-link-text {
-    background-size: 100% 1px;
-  }
-
-  .logo-tile {
-    @apply rounded-item border border-border bg-surface transition-colors duration-300 hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
-  }
-
-  /* ---------- Header: mega-menu panel system ---------- */
-  .panel-eyebrow {
-    @apply mb-4 text-xs font-medium tracking-wider text-muted-foreground uppercase;
-  }
-
-  /* Hoverable row. Always pair with `group` in markup */
-  .panel-item {
-    @apply -mx-2 flex items-start gap-3 rounded-item p-2 transition-colors duration-200 hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
-  }
-
-  .panel-title {
-    @apply block text-sm leading-tight font-medium text-foreground transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none;
-  }
-
-  .panel-desc {
-    @apply mt-1 block text-xs leading-snug text-muted-foreground transition-colors duration-200 group-hover:text-foreground/70 motion-reduce:transition-none;
-  }
-
-  .panel-icon {
-    @apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none;
-  }
-
-  /* Bordered card. Pair with `group` */
-  .panel-card {
-    @apply block overflow-hidden rounded-card border border-border bg-surface transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transform-none motion-reduce:transition-none;
-  }
-
-  .panel-card-title {
-    @apply text-base leading-snug font-semibold text-foreground;
-  }
-
-  .panel-card-desc {
-    @apply mt-1 text-sm leading-snug text-muted-foreground;
-  }
-
-  /* "Read more" CTA. Pair with `group` on the parent */
-  .panel-cta {
-    @apply flex w-fit items-center gap-2 text-xs font-medium text-foreground;
-  }
-
-  .panel-cta-icon {
-    @apply flex size-5 items-center justify-center rounded-full border border-border bg-background transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none;
-  }
-
-  /* Image card with text on top. Pair with `group` */
-  .panel-media {
-    @apply relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-card p-5 transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none;
-  }
-
-  .panel-media-img {
-    @apply absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none;
-  }
-
-  .panel-media-overlay {
-    @apply absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/25 to-transparent;
-  }
-
-  .panel-media-title {
-    @apply text-lg leading-snug font-semibold text-white;
   }
 }

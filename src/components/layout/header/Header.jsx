@@ -5,6 +5,8 @@ import MethodologiesPanel from './panels/MethodologiesPanel'
 import VerticalsPanel from './panels/VerticalsPanel'
 import { Logo } from '@/components/ui/Logo'
 import { DirectionalMenu } from './DirectionalMenu'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 
 const items = [
   { label: 'Expertise', customContent: <ExpertisePanel /> },
@@ -25,9 +27,13 @@ const logo = (
 )
 
 const actions = (
-  <a href="#" className="btn btn-primary">
-    Engage <MoveUpRight className="h-4 w-4" />
-  </a>
+  <>
+    <a href="#" className="btn btn-primary">
+      Engage <MoveUpRight className="h-4 w-4" />
+    </a>
+    <ThemeToggle />
+    <LanguageSwitcher />
+  </>
 )
 
 export function Header() {
