@@ -1,5 +1,6 @@
 import { Mail, Plus } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
+import { LogoFooterBottom } from '@/components/ui/LogoFooterBottom';
 
 const LINK_GROUPS = [
   {
@@ -196,10 +197,10 @@ const LOGOS = [
   { src: 'martechavenue.svg', name: 'MarTech Avenue', href: 'https://martechavenue.com' },
 ]
 
-const EYEBROW = 'text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase'
+const EYEBROW = 'text-md font-semibold tracking-[0.14em] text-muted-foreground uppercase'
 
 const LINK =
-  'group/link inline-flex items-center rounded-sm py-0.5 text-sm leading-snug text-muted-foreground transition-colors duration-200 hover:text-foreground motion-reduce:transition-none'
+  'group/link inline-flex items-center rounded-sm py-0.5 text-md leading-snug text-muted-foreground transition-colors duration-200 hover:text-foreground motion-reduce:transition-none'
 
 const LINK_TEXT =
   'bg-[linear-gradient(var(--primary),var(--primary))] bg-[length:0_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-300 group-hover/link:bg-[length:100%_1px] group-focus-visible/link:bg-[length:100%_1px] motion-reduce:transition-none'
@@ -368,12 +369,31 @@ export function Footer() {
         </div>
       </div>
 
-      <p
+      {/* <p
         aria-hidden="true"
         className="pointer-events-none mb-[-0.18em] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-primary)_62%,transparent),transparent_85%)] bg-clip-text text-center text-[clamp(96px,24vw,350px)] leading-[0.9] tracking-[-0.04em] text-transparent select-none [-webkit-background-clip:text] max-md:text-[30vw]"
       >
         revvknew
-      </p>
+      </p> */}
+      {/* <div
+  aria-hidden="true"
+  style={{
+    maskImage: "url('/public/footer/propertylogos/digitaltechnologi.svg')",
+    WebkitMaskImage: "url('/public/footer/propertylogos/digitaltechnologi.svg')",
+    maskSize: "contain",
+    WebkitMaskSize: "contain",
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+    maskPosition: "center",
+    WebkitMaskPosition: "center",
+  }}
+  className="pointer-events-none mx-auto mb-[-0.18em] h-[clamp(96px,24vw,350px)] w-full max-w-[90vw] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-primary)_62%,transparent),transparent_85%)] select-none max-md:h-[30vw]"
+/> */}
+<LogoFooterBottom
+  aria-hidden="true"
+  className="pointer-events-none mx-auto mb-[-0.18em] h-auto w-[clamp(280px,78vw,1150px)] opacity-65 select-none mask-[linear-gradient(to_bottom,black,transparent_85%)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent_95%)] max-md:w-[92vw]"
+/>
+ 
     </footer>
   )
 }

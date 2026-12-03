@@ -234,7 +234,7 @@ function FaqItem({ item, isOpen, onToggle }) {
 export function Section_10({
   testimonials = TESTIMONIALS,
   faqItems = FAQ_ITEMS,
-  bannerImage = '/public/trash/stripped-compressed-vibrant-pink-collaborative-tech-office.webp',
+  bannerImage = '/trash/stripped-compressed-vibrant-pink-collaborative-tech-office.webp',
   supportHref = '#contact',
 }) {
   const [openItem, setOpenItem] = useState(null)

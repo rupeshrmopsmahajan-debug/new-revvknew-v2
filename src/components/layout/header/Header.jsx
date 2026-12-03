@@ -827,7 +827,7 @@ function DirectionalMegaMenu({ items, config, closeDelay, panelGap }) {
           >
             <div
               ref={panelRef}
-              className="w-full transform-gpu overflow-hidden rounded-2xl border border-border bg-popover p-5 text-popover-foreground shadow-[0_20px_60px_rgba(0,0,0,0.08)] @3xl:rounded-3xl @3xl:p-8"
+              className="w-full transform-gpu overflow-hidden rounded-md border border-border bg-popover p-5 text-popover-foreground shadow-[0_20px_60px_rgba(0,0,0,0.08)] @3xl:rounded-md @3xl:p-8"
             >
               <div ref={viewportRef} className="relative">
                 <div

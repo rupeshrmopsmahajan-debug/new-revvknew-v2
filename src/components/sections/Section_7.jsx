@@ -20,7 +20,7 @@ const MARKETS = [
   { country: 'United States', city: 'New York', lat: 40.7128, lng: -74.006 },
   { country: 'United Kingdom', city: 'London', lat: 51.5074, lng: -0.1278 },
   { country: 'UAE', city: 'Dubai', lat: 25.2048, lng: 55.2708 },
-  { country: 'Australia', city: 'Sydney', lat: -33.8688, lng: 151.2093 },
+  { country: 'Philippines', city: 'Manila', lat: 14.6042, lng: 120.9822 },
 ]
 
 const W = 800
@@ -214,7 +214,7 @@ export function Section_7() {
 
           <WorldMap />
 
-          <ul className="mx-auto flex flex-wrap justify-center gap-2.5">
+          {/* <ul className="mx-auto flex flex-wrap justify-center gap-2.5">
             {[HUB, ...MARKETS].map((m, i) => (
               <li
                 key={m.country}
@@ -227,7 +227,7 @@ export function Section_7() {
                 {m.country}
               </li>
             ))}
-          </ul>
+          </ul> */}
         </div>
       </section>
     </MotionConfig>
