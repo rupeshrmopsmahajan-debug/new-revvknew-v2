@@ -1,51 +1,6 @@
-// import { Sun, Moon, Monitor } from 'lucide-react'
-// import { useTheme } from '@/features/theme/useTheme'
-
-// const OPTIONS = [
-//   { value: 'light', label: 'Light', icon: Sun },
-//   { value: 'system', label: 'System', icon: Monitor },
-//   { value: 'dark', label: 'Dark', icon: Moon },
-// ]
-
-// export function ThemeToggle() {
-//   const { theme, setTheme } = useTheme()
-//   const index = OPTIONS.findIndex((o) => o.value === theme)
-
-//   return (
-//     <div
-//       role="radiogroup"
-//       aria-label="Theme"
-//       className="relative inline-grid grid-cols-3 rounded-full border border-border bg-background p-0.5 dark:border-zinc-800 dark:bg-foreground/5"
-//     >
-//       <span
-//         aria-hidden
-//         className="absolute inset-y-0.5 left-0.5 w-[calc((100%-4px)/3)] rounded-full bg-background shadow-sm transition-transform duration-200 dark:bg-foreground/10"
-//         style={{ transform: `translateX(${index * 100}%)` }}
-//       />
-//       {OPTIONS.map(({ value, label, icon: Icon }) => (
-//         <button
-//           key={value}
-//           type="button"
-//           role="radio"
-//           aria-checked={theme === value}
-//           aria-label={label}
-//           title={label}
-//           onClick={() => setTheme(value)}
-//           className={`relative z-10 grid size-6 cursor-pointer place-items-center rounded-full transition-colors ${
-//             theme === value
-//               ? 'text-zinc-900 dark:text-zinc-100'
-//               : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
-//           }`}
-//         >
-//           <Icon className="size-3" />
-//         </button>
-//       ))}
-//     </div>
-//   )
-// }
-import { useTheme } from '@/features/theme/useTheme';
+import { useTheme } from '@/features/theme/useTheme'
 import { Sun, Moon, Monitor } from 'lucide-react'
- // or '@/features/theme/useTheme' if @ alias is configured
+import { cn } from '@/lib/cn'
 
 const OPTIONS = [
   { value: 'light', label: 'Light', icon: Sun },
@@ -62,29 +17,33 @@ export function ThemeToggle() {
     <div
       role="radiogroup"
       aria-label="Theme"
-      className="relative inline-grid grid-cols-3 rounded-full border border-border p-0.5"
+      className="relative inline-grid h-8 grid-cols-3 items-center rounded-md border border-border bg-background p-0.5 text-foreground transition-[border-color,background-color] duration-200 hover:border-border-strong"
     >
       <span
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc((100%-4px)/3)] rounded-full bg-foreground/10 transition-transform duration-200"
-        style={{ transform: `translateX(${index * 100}%)` }}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc((100%-0.25rem)/3)] rounded-[calc(var(--radius-sm)-2px)] bg-primary-soft transition-transform duration-200"
+        style={{ transform: `translateX(calc(${index} * 100%))` }}
       />
-      {OPTIONS.map(({ value, label, icon: Icon }) => (
-        <button
-          key={value}
-          type="button"
-          role="radio"
-          aria-checked={theme === value}
-          aria-label={label}
-          title={label}
-          onClick={() => setTheme(value)}
-          className={`relative z-10 grid size-7 place-items-center rounded-full transition-opacity ${
-            theme === value ? 'opacity-100' : 'opacity-50 hover:opacity-100'
-          }`}
-        >
-          <Icon className="size-3.5" />
-        </button>
-      ))}
+      {OPTIONS.map(({ value, label, icon: Icon }) => {
+        const active = theme === value
+        return (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            aria-label={label}
+            title={label}
+            onClick={() => setTheme(value)}
+            className={cn(
+              'relative z-10 grid h-full w-7 cursor-pointer place-items-center rounded-[calc(var(--radius-sm)-2px)] transition-colors duration-150',
+              active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            <Icon className="h-3.5 w-3.5" />
+          </button>
+        )
+      })}
     </div>
   )
 }

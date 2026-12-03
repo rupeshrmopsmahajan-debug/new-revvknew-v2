@@ -5,7 +5,12 @@ const explore = [
   { label: 'Blog', desc: 'News and insights from our team', href: '#' },
   { label: 'Videos', desc: 'Watch Tabs in action', href: '#' },
   { label: 'Guides', desc: 'Explore our comprehensive guides', href: '#' },
-  { label: 'Docs', desc: 'Learn how to get started with Tabs', href: '#', external: true },
+  {
+    label: 'Docs',
+    desc: 'Learn how to get started with Tabs',
+    href: '#',
+    external: true,
+  },
 ]
 
 const updates = [
@@ -13,13 +18,13 @@ const updates = [
     title: 'Monthly Product Releases',
     desc: 'The latest updates from Tabs',
     href: '#',
-    image: '/header/Modern Gradient Shopping Banner.png',
+    image: '/header/impact-banner-2.webp',
   },
   {
     title: 'Release Notes',
     desc: 'Keep up with Tabs’ latest product news',
     href: '#',
-    image: '/header/Cheerful Double Thumbs-Up Pink Banner.png',
+    image: '/header/impact-banner-3.webp',
   },
 ]
 
@@ -67,11 +72,7 @@ export default function ImpactPanel() {
       {/* Featured resource */}
       <a href="#" className="panel-card group p-6">
         <div className="panel-thumb flex h-44 items-center justify-center rounded-lg">
-          <img
-            src="/header/images-removebg-preview.png"
-            alt=""
-            className="panel-card-img"
-          />
+          <img src="/header/impact-banner-1.webp" alt="" className="panel-card-img" />
         </div>
 
         <p className="panel-card-title mt-5">Resource Center</p>

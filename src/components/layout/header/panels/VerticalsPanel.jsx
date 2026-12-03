@@ -8,15 +8,30 @@ import {
 } from 'lucide-react'
 
 const products = [
-  { label: 'Billing', desc: 'Send invoices automatically from contracts', icon: CreditCard, href: '#' },
-  { label: 'Collections', desc: 'Slash DSO with faster collections', icon: CalendarCheck, href: '#' },
+  {
+    label: 'Billing',
+    desc: 'Send invoices automatically from contracts',
+    icon: CreditCard,
+    href: '#',
+  },
+  {
+    label: 'Collections',
+    desc: 'Slash DSO with faster collections',
+    icon: CalendarCheck,
+    href: '#',
+  },
   {
     label: 'Revenue Recognition',
     desc: 'Stay compliant across complex and changing revenue models',
     icon: BarChart3,
     href: '#',
   },
-  { label: 'Reporting', desc: 'Turn clarity into smarter decisions', icon: FileText, href: '#' },
+  {
+    label: 'Reporting',
+    desc: 'Turn clarity into smarter decisions',
+    icon: FileText,
+    href: '#',
+  },
   {
     label: 'Payments',
     desc: 'Embedded payments built into your revenue platform',
@@ -44,13 +59,13 @@ const cards = [
   {
     title: 'Monthly Product Releases',
     desc: 'The latest updates from Tabs',
-    image: '/header/blog-image-2026-b2b-copy.webp',
+    image: '/header/vertical-banner-1.webp',
     href: '#',
   },
   {
     title: 'Release Notes',
     desc: 'Keep up with Tabs’ latest product news',
-    image: '/header/Strategdy.webp',
+    image: '/header/vertical-banner-2.webp',
     href: '#',
   },
 ]

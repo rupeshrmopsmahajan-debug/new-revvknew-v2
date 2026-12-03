@@ -77,11 +77,7 @@ export default function ExpertisePanel() {
 
       {/* Feature card */}
       <a href="#" className="panel-media group">
-        <img
-          src="/header/young-entrepreneur-laptop-mobile-768x768.jpg"
-          alt=""
-          className="panel-media-img"
-        />
+        <img src="/header/expertise-banner-1.webp" alt="" className="panel-media-img" />
         <span aria-hidden="true" className="panel-media-overlay" />
 
         <p className="panel-media-title">

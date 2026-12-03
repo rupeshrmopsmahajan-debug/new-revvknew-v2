@@ -134,8 +134,8 @@ export default function MethodologiesPanel() {
         className="panel-media group mt-6 @3xl:col-span-2 @3xl:mt-4 @5xl:col-span-1 @5xl:mt-0 @5xl:ml-6"
       >
         <img
-          src="/header/Vibrant Tech Agency Marketing Banner.png"
-          alt=""
+          src="/header/methodologies-banner-1.webp"
+          alt="banner"
           className="panel-media-img"
         />
         <span aria-hidden="true" className="panel-media-overlay" />

@@ -15,6 +15,10 @@ const DEFAULT_TRANSITION_DIRECTION = 1
 const NO_INDEX = null
 const REDUCED_MOTION_FADE_DURATION = 0.16
 
+// Desktop menu item: rounded hover pill using the primary-soft token from index.css
+const TRIGGER_CLASS =
+  'relative block cursor-pointer rounded-md px-3 py-2 text-sm font-medium outline-none transition-[color,background-color] duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none'
+
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
@@ -199,14 +203,53 @@ function useFocusTrap({ active, containerRef, initialFocusRef, onEscape }) {
   }, [active, containerRef, initialFocusRef])
 }
 
-function DirectionalMegaMenu({
-  items,
-  config,
-  closeDelay,
-  panelGap,
-  activeColor,
-  inactiveColor,
-}) {
+/**
+ * Hides the header while the pinned hero is scrolling (video opening to full
+ * screen) and brings it back when the pin releases and the next section arrives.
+ * One rAF-throttled handler flips a data attribute; the slide is a CSS transition,
+ * so there are no React renders on scroll.
+ */
+function useHideOverPinnedHero(headerRef) {
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+
+    let raf = 0
+    let hidden = false
+
+    const update = () => {
+      raf = 0
+      const hero = document.querySelector('.hero-pinned')
+      let next = false
+
+      if (hero) {
+        const { top, bottom } = hero.getBoundingClientRect()
+        // Scrolled into the hero, and its sticky pin hasn't released yet
+        next = top < 0 && bottom > window.innerHeight
+      }
+
+      if (next === hidden) return
+      hidden = next
+      header.dataset.hidden = String(next)
+    }
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [headerRef])
+}
+
+function DirectionalMegaMenu({ items, config, closeDelay, panelGap }) {
   const panelId = useId()
 
   // State and refs
@@ -716,8 +759,6 @@ function DirectionalMegaMenu({
   }, [])
 
   const expandedIndex = nextIndex !== NO_INDEX ? nextIndex : currentIndex
-  const triggerClassName =
-    'relative flex cursor-pointer items-center gap-1 rounded-md text-sm font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none'
 
   return (
     <div
@@ -728,16 +769,14 @@ function DirectionalMegaMenu({
       onBlur={onWrapperBlur}
     >
       <nav aria-label="Main" className="flex h-full items-center justify-center">
-        <ul className="pointer-events-auto flex items-center gap-6 @3xl:gap-8">
+        <ul className="pointer-events-auto flex items-center gap-1 @3xl:gap-2">
           {items.map((item, index) => {
             const isActive = highlightedIndex === index
-            const color = isActive ? activeColor : inactiveColor
-            // Theme tokens unless a colour is passed
-            const stateClassName = color
-              ? ''
-              : isActive
-                ? 'text-foreground'
-                : 'text-muted-foreground hover:text-foreground'
+            const className = `${TRIGGER_CLASS} ${
+              isActive
+                ? 'bg-primary-soft text-foreground'
+                : 'text-muted-foreground hover:bg-primary-soft hover:text-foreground'
+            }`
 
             if (!hasDropdownContent(item)) {
               return (
@@ -745,8 +784,7 @@ function DirectionalMegaMenu({
                   <a
                     href={item.href ?? '#'}
                     onMouseEnter={() => onItemEnter(index)}
-                    style={color ? { color } : undefined}
-                    className={`${triggerClassName} ${stateClassName}`}
+                    className={className}
                   >
                     {item.label}
                   </a>
@@ -762,16 +800,12 @@ function DirectionalMegaMenu({
                   }}
                   type="button"
                   aria-expanded={isOpen && expandedIndex === index}
-                  aria-controls={panelId}
+                  aria-controls={isOpen ? panelId : undefined}
                   onMouseEnter={() => onItemEnter(index)}
                   onClick={() => requestSwitch(index)}
-                  style={color ? { color } : undefined}
-                  className={`${triggerClassName} ${stateClassName}`}
+                  className={className}
                 >
                   {item.label}
-                  <ChevronDownIcon
-                    className={`h-4 w-4 transition-transform duration-300 motion-reduce:rotate-0 motion-reduce:transition-none ${isActive ? '-rotate-180' : 'rotate-0'}`}
-                  />
                 </button>
               </li>
             )
@@ -822,7 +856,7 @@ function DirectionalMegaMenu({
   )
 }
 
-function MobileDirectionalMenu({ items }) {
+function MobileDirectionalMenu({ items, actions }) {
   const panelId = useId()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(null)
@@ -843,33 +877,33 @@ function MobileDirectionalMenu({ items }) {
     onEscape: closeMenu,
   })
 
-  // Tapping outside closes
+  // Lock page scroll behind the full-screen panel
   useEffect(() => {
     if (!isMenuOpen) {
       return
     }
 
-    const onPointerDown = (event) => {
-      if (!containerRef.current?.contains(event.target)) {
+    const html = document.documentElement
+    const previous = html.style.overflow
+    html.style.overflow = 'hidden'
+
+    return () => {
+      html.style.overflow = previous
+    }
+  }, [isMenuOpen])
+
+  // Growing past the mobile breakpoint closes the panel (and releases the scroll lock)
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 32rem)')
+    const onChange = (event) => {
+      if (event.matches) {
         closeMenu()
       }
     }
 
-    document.addEventListener('pointerdown', onPointerDown)
-    return () => document.removeEventListener('pointerdown', onPointerDown)
-  }, [isMenuOpen])
-
-  const onToggleMenu = () => {
-    setIsMenuOpen((currentValue) => {
-      const nextValue = !currentValue
-
-      if (!nextValue) {
-        setActiveIndex(null)
-      }
-
-      return nextValue
-    })
-  }
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
 
   const onToggleSection = (index) => {
     setActiveIndex((currentValue) => (currentValue === index ? null : index))
@@ -880,8 +914,8 @@ function MobileDirectionalMenu({ items }) {
       <button
         ref={toggleButtonRef}
         type="button"
-        onClick={onToggleMenu}
-        className="flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors duration-200 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+        onClick={() => (isMenuOpen ? closeMenu() : setIsMenuOpen(true))}
+        className="flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors duration-200 outline-none hover:bg-primary-soft focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
         aria-expanded={isMenuOpen}
         aria-controls={panelId}
         aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -893,16 +927,18 @@ function MobileDirectionalMenu({ items }) {
         )}
       </button>
 
+      {/* Full-screen panel: fills the viewport under the header and scrolls inside */}
       <div
         id={panelId}
         inert={!isMenuOpen}
-        className={`absolute inset-x-3 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-lg transition-all duration-300 ease-in-out motion-reduce:transition-none ${
+        data-lenis-prevent
+        className={`absolute inset-x-0 top-full z-50 flex h-[calc(100svh-4rem)] flex-col overflow-y-auto overscroll-contain border-t bg-background text-foreground transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none ${
           isMenuOpen
-            ? 'max-h-[80vh] overflow-y-auto border-border p-3 opacity-100'
-            : 'pointer-events-none max-h-0 border-transparent p-0 opacity-0'
+            ? 'visible translate-y-0 opacity-100'
+            : 'invisible -translate-y-2 opacity-0'
         }`}
       >
-        <div className="flex flex-col">
+        <nav aria-label="Mobile" className="flex flex-col px-4 py-2">
           {items.map((item, index) => {
             const isOpen = activeIndex === index
 
@@ -911,8 +947,8 @@ function MobileDirectionalMenu({ items }) {
                 <a
                   key={item.label}
                   href={item.href ?? '#'}
-                  className="rounded-lg px-3 py-4 text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors duration-300 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                   onClick={closeMenu}
+                  className="rounded-md border-b px-3 py-4 text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors duration-200 outline-none hover:bg-primary-soft hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                 >
                   {item.label}
                 </a>
@@ -920,12 +956,12 @@ function MobileDirectionalMenu({ items }) {
             }
 
             return (
-              <section key={item.label} className="border-b border-border">
+              <section key={item.label} className="border-b">
                 <button
                   type="button"
                   onClick={() => onToggleSection(index)}
-                  className="flex w-full items-center justify-between gap-4 rounded-lg px-3 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 rounded-md px-3 py-4 text-left transition-colors duration-200 outline-none hover:bg-primary-soft focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                 >
                   <span className="text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                     {item.label}
@@ -938,19 +974,40 @@ function MobileDirectionalMenu({ items }) {
                   />
                 </button>
 
+                {/* grid-rows 0fr → 1fr grows to the real content height (no max-height cap) */}
                 <div
                   inert={!isOpen}
-                  className={`overflow-hidden transition-all duration-300 ease-in-out motion-reduce:transition-none ${
-                    isOpen ? 'max-h-240 px-3 pb-5 opacity-100' : 'max-h-0 px-3 opacity-0'
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
-                  {/* Panel grids collapse to one column on small screens */}
-                  <div className="[&_.grid]:grid-cols-1">{item.customContent}</div>
+                  <div className="min-h-0 overflow-hidden">
+                    {/* Panel grids collapse to one column; tapping a link closes the menu */}
+                    <div
+                      className="px-3 pb-5 [&_.grid]:grid-cols-1"
+                      onClick={(event) => {
+                        if (
+                          event.target instanceof Element &&
+                          event.target.closest('a')
+                        ) {
+                          closeMenu()
+                        }
+                      }}
+                    >
+                      {item.customContent}
+                    </div>
+                  </div>
                 </div>
               </section>
             )
           })}
-        </div>
+        </nav>
+
+        {actions ? (
+          <div className="mt-auto flex flex-wrap items-center gap-3 border-t px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            {actions}
+          </div>
+        ) : null}
       </div>
     </div>
   )
@@ -959,14 +1016,15 @@ function MobileDirectionalMenu({ items }) {
 function DirectionalMenu({
   items = [],
   actions,
-  activeColor,
-  inactiveColor,
   panelGap = 20,
   closeDelay = 80,
   duration = 0.35,
   distance = 100,
   className = '',
 }) {
+  const headerRef = useRef(null)
+  useHideOverPinnedHero(headerRef)
+
   const config = useMemo(
     () => ({
       contentFadeDelay: CONTENT_FADE_DELAY,
@@ -982,35 +1040,39 @@ function DirectionalMenu({
   )
 
   return (
-    <header
-      className={`@container relative z-50 w-full border-b border-border bg-background text-foreground ${className}`}
-    >
-      <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 @3xl:h-19 @3xl:px-6">
-        <a
-          href="/"
-          aria-label="Home"
-          className="relative z-60 flex shrink-0 items-center"
-        >
-          <Logo className="h-8 w-auto @3xl:h-10" aria-hidden="true" />
-        </a>
+    <div className="@container w-full">
+      {/* Keeps the page layout in place: the real header is fixed */}
+      <div aria-hidden="true" className="h-16 @3xl:h-19" />
 
-        <DirectionalMegaMenu
-          items={items}
-          config={config}
-          closeDelay={closeDelay}
-          panelGap={panelGap}
-          activeColor={activeColor}
-          inactiveColor={inactiveColor}
-        />
+      <header
+        ref={headerRef}
+        className={`@container fixed inset-x-0 top-0 z-50 w-full border-b bg-background/90 text-foreground backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform data-[hidden=true]:not-focus-within:-translate-y-full motion-reduce:transition-none ${className}`}
+      >
+        <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 @3xl:h-19 @3xl:px-6">
+          <a
+            href="/"
+            aria-label="Home"
+            className="relative z-60 flex shrink-0 items-center"
+          >
+            <Logo className="h-8 w-auto @3xl:h-10" aria-hidden="true" />
+          </a>
 
-        <div className="flex items-center gap-2">
-          {actions ? (
-            <div className="hidden items-center gap-2 @3xl:flex">{actions}</div>
-          ) : null}
-          <MobileDirectionalMenu items={items} />
+          <DirectionalMegaMenu
+            items={items}
+            config={config}
+            closeDelay={closeDelay}
+            panelGap={panelGap}
+          />
+
+          <div className="flex items-center gap-2">
+            {actions ? (
+              <div className="hidden items-center gap-2 @3xl:flex">{actions}</div>
+            ) : null}
+            <MobileDirectionalMenu items={items} actions={actions} />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   )
 }
 
@@ -1019,8 +1081,6 @@ const settings = {
   distance: 100,
   closeDelay: 80,
   panelGap: 20,
-  activeColor: '#0a0a0a',
-  inactiveColor: '#737373',
 }
 
 const items = [
@@ -1036,6 +1096,7 @@ const actions = (
     <a href="#" className="btn btn-primary">
       Engage
     </a>
+
     <LanguageSwitcher />
     <ThemeToggle />
   </>
@@ -1043,22 +1104,15 @@ const actions = (
 
 export function Header(props) {
   const s = { ...settings, ...props }
-  // Hex keeps a color picker in the Controls panel; until a color is changed,
-  // the component's own theme-aware default is used.
-  const themed = (key) => (s[key] === settings[key] ? undefined : s[key])
 
   return (
-    <div className="@container w-full bg-background text-foreground">
-      <DirectionalMenu
-        items={items}
-        actions={actions}
-        duration={s.duration}
-        distance={s.distance}
-        closeDelay={s.closeDelay}
-        panelGap={s.panelGap}
-        activeColor={themed('activeColor')}
-        inactiveColor={themed('inactiveColor')}
-      />
-    </div>
+    <DirectionalMenu
+      items={items}
+      actions={actions}
+      duration={s.duration}
+      distance={s.distance}
+      closeDelay={s.closeDelay}
+      panelGap={s.panelGap}
+    />
   )
 }
