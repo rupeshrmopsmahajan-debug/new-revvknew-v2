@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router'
 import { Header } from '@/components/layout/header/Header'
-import { Footerv2 } from '@/components/layout/footer/Footerv2';
+import { Footer } from '@/components/layout/footer/Footer';
+// import { Footerv2 } from '@/components/layout/footer/Footerv2';
 
 export function MainLayout() {
   return (
@@ -10,8 +11,8 @@ export function MainLayout() {
       <main id="main" className="flex-1">
         <Outlet />
       </main>
-      {/* <Footer /> */}
-      <Footerv2/>
+      <Footer />
+      {/* <Footerv2/> */}
     </div>
   )
 }

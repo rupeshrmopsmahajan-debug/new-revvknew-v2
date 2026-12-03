@@ -29,6 +29,15 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
 
+
+
+--color-popover: var(--background);
+--color-popover-foreground: var(--foreground);
+--color-accent: var(--primary-soft);
+--color-ring: var(--primary);
+
+
+
   /* radius */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;

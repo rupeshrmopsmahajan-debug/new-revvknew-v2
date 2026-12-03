@@ -793,7 +793,7 @@ function DirectionalMegaMenu({
           >
             <div
               ref={panelRef}
-              className="bg-popover text-popover-foreground w-full transform-gpu overflow-hidden rounded-2xl border border-border p-5 shadow-[0_20px_60px_rgba(0,0,0,0.08)] @3xl:rounded-3xl @3xl:p-8"
+              className="w-full transform-gpu overflow-hidden rounded-2xl border border-border bg-popover p-5 text-popover-foreground shadow-[0_20px_60px_rgba(0,0,0,0.08)] @3xl:rounded-3xl @3xl:p-8"
             >
               <div ref={viewportRef} className="relative">
                 <div
@@ -881,7 +881,7 @@ function MobileDirectionalMenu({ items }) {
         ref={toggleButtonRef}
         type="button"
         onClick={onToggleMenu}
-        className="hover:bg-accent focus-visible:ring-ring flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors duration-200 outline-none focus-visible:ring-2 motion-reduce:transition-none"
+        className="flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors duration-200 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
         aria-expanded={isMenuOpen}
         aria-controls={panelId}
         aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -896,7 +896,7 @@ function MobileDirectionalMenu({ items }) {
       <div
         id={panelId}
         inert={!isMenuOpen}
-        className={`bg-popover text-popover-foreground absolute inset-x-3 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border shadow-lg transition-all duration-300 ease-in-out motion-reduce:transition-none ${
+        className={`absolute inset-x-3 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-lg transition-all duration-300 ease-in-out motion-reduce:transition-none ${
           isMenuOpen
             ? 'max-h-[80vh] overflow-y-auto border-border p-3 opacity-100'
             : 'pointer-events-none max-h-0 border-transparent p-0 opacity-0'
@@ -911,7 +911,7 @@ function MobileDirectionalMenu({ items }) {
                 <a
                   key={item.label}
                   href={item.href ?? '#'}
-                  className="focus-visible:ring-ring rounded-lg px-3 py-4 text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors duration-300 outline-none hover:text-foreground focus-visible:ring-2 motion-reduce:transition-none"
+                  className="rounded-lg px-3 py-4 text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors duration-300 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                   onClick={closeMenu}
                 >
                   {item.label}
@@ -924,7 +924,7 @@ function MobileDirectionalMenu({ items }) {
                 <button
                   type="button"
                   onClick={() => onToggleSection(index)}
-                  className="focus-visible:ring-ring flex w-full items-center justify-between gap-4 rounded-lg px-3 py-4 text-left outline-none focus-visible:ring-2"
+                  className="flex w-full items-center justify-between gap-4 rounded-lg px-3 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-expanded={isOpen}
                 >
                   <span className="text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase">
@@ -986,14 +986,13 @@ function DirectionalMenu({
       className={`@container relative z-50 w-full border-b border-border bg-background text-foreground ${className}`}
     >
       <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 @3xl:h-19 @3xl:px-6">
-        {/* <div className="flex shrink-0 items-center">
-          <Logo />
-        </div> */}
-
-<div className="relative z-60 flex shrink-0 items-center">
-  <Logo />
-</div>
-
+        <a
+          href="/"
+          aria-label="Home"
+          className="relative z-60 flex shrink-0 items-center"
+        >
+          <Logo className="h-8 w-auto @3xl:h-10" aria-hidden="true" />
+        </a>
 
         <DirectionalMegaMenu
           items={items}
@@ -1049,7 +1048,7 @@ export function Header(props) {
   const themed = (key) => (s[key] === settings[key] ? undefined : s[key])
 
   return (
-    <div className="@container  w-full bg-background text-foreground">
+    <div className="@container w-full bg-background text-foreground">
       <DirectionalMenu
         items={items}
         actions={actions}
