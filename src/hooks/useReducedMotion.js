@@ -1,16 +1,16 @@
-// import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 
-// const query = '(prefers-reduced-motion: reduce)'
+const query = '(prefers-reduced-motion: reduce)'
 
-// const subscribe = (onChange) => {
-//   const media = window.matchMedia(query)
-//   media.addEventListener('change', onChange)
-//   return () => media.removeEventListener('change', onChange)
-// }
+const subscribe = (onChange) => {
+  const media = window.matchMedia(query)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
 
-// const getSnapshot = () => window.matchMedia(query).matches
-// const getServerSnapshot = () => false
+const getSnapshot = () => window.matchMedia(query).matches
+const getServerSnapshot = () => false
 
-// export default function useReducedMotion() {
-//   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
-// }
+export default function useReducedMotion() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+}

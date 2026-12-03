@@ -2,15 +2,15 @@ import { Reveal } from '@/components/ui/reveal'
 
 const images = {
   main: {
-    src: '/public/home/anthony-rosset-5r5554u-mho-unsplash.webp',
+    src: '/home/anthony-rosset-5r5554u-mho-unsplash.webp',
     alt: 'Our team reviewing campaign results together',
   },
   one: {
-    src: '/public/home/videodeck-co-ewbixs2xh5s-unsplash.webp',
+    src: '/home/videodeck-co-ewbixs2xh5s-unsplash.webp',
     alt: 'A campaign dashboard showing replies and booked meetings',
   },
   two: {
-    src: '/public/home/videodeck-co-4s-0zzkmmga-unsplash.webp',
+    src: '/home/videodeck-co-4s-0zzkmmga-unsplash.webp',
     alt: 'An email sequence being written and reviewed',
   },
 }
