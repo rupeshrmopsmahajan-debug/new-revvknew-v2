@@ -74,6 +74,12 @@ const FAQ_ITEMS = [
     answer:
       'You do. The prospect lists, sequences and landing pages we build for you are yours to keep, and we hand over everything if you decide to bring the work in-house.',
   },
+    {
+    id: 'item-6',
+    question: 'Who owns the data and the campaigns?',
+    answer:
+      'You do. The prospect lists, sequences and landing pages we build for you are yours to keep, and we hand over everything if you decide to bring the work in-house.',
+  },
 ]
 
 function initials(name) {
