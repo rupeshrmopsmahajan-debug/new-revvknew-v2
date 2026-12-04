@@ -1,6 +1,6 @@
 import { Mail, Plus } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
-import { LogoFooterBottom } from '@/components/ui/LogoFooterBottom';
+import { LogoFooterBottom } from '@/components/ui/LogoFooterBottom'
 
 const LINK_GROUPS = [
   {
@@ -389,11 +389,10 @@ export function Footer() {
   }}
   className="pointer-events-none mx-auto mb-[-0.18em] h-[clamp(96px,24vw,350px)] w-full max-w-[90vw] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-primary)_62%,transparent),transparent_85%)] select-none max-md:h-[30vw]"
 /> */}
-<LogoFooterBottom
-  aria-hidden="true"
-  className="pointer-events-none mx-auto mb-[-0.18em] h-auto w-[clamp(280px,78vw,1150px)] opacity-65 select-none mask-[linear-gradient(to_bottom,black,transparent_85%)] [-webkit-mask-image:linear-gradient(to_bottom,black,transparent_95%)] max-md:w-[92vw]"
-/>
- 
+      <LogoFooterBottom
+        aria-hidden="true"
+        className="pointer-events-none mx-auto mb-[-0.18em] h-auto w-[clamp(280px,78vw,1150px)] mask-[linear-gradient(to_bottom,black,transparent_85%)] opacity-65 select-none [-webkit-mask-image:linear-gradient(to_bottom,black,transparent_95%)] max-md:w-[92vw]"
+      />
     </footer>
   )
 }

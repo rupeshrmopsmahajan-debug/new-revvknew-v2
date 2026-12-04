@@ -121,9 +121,9 @@ export function Section_3() {
               </div>
             ))}
           </dl>
-<div>
-  <img src="/home/stats-banner.png" alt="" />
-</div>
+          <div>
+            <img src="/home/stats-banner.png" alt="" />
+          </div>
           <ol className="divide-y divide-border border-y border-border">
             {steps.map(({ name, when, text, output }) => (
               <li key={name} className="grid gap-x-5 gap-y-2 py-6 lg:grid-cols-[1fr_2fr]">
